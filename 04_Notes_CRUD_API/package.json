@@ -1,0 +1,17 @@
+{
+  "name": "notes-crud-api",
+  "version": "1.0.0",
+  "description": "A REST API for notes built with Express: routes, controllers, services, middleware",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}

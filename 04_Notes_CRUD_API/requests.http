@@ -1,0 +1,42 @@
+### Works with the VS Code "REST Client" extension (or copy into curl/Postman)
+
+GET http://localhost:3000/health
+
+###
+# @name createNote
+POST http://localhost:3000/api/notes
+Content-Type: application/json
+
+{ "title": "Learn Express", "content": "Routes, controllers, middleware", "tags": ["node", "express"] }
+
+###
+GET http://localhost:3000/api/notes?search=express&sort=-createdAt&page=1&limit=5
+
+###
+GET http://localhost:3000/api/notes?tag=node
+
+###
+# Replace <id> with the id returned from the create request
+GET http://localhost:3000/api/notes/<id>
+
+###
+PUT http://localhost:3000/api/notes/<id>
+Content-Type: application/json
+
+{ "title": "Learn Express (updated)", "content": "Now with tests", "tags": ["node"] }
+
+###
+PATCH http://localhost:3000/api/notes/<id>
+Content-Type: application/json
+
+{ "content": "Only the content changes" }
+
+###
+DELETE http://localhost:3000/api/notes/<id>
+
+###
+# Validation error example (400)
+POST http://localhost:3000/api/notes
+Content-Type: application/json
+
+{ "content": "missing title" }

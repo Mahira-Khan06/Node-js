@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.example
+.DS_Store
+*.log
+# runtime data created by the projects
+todos.json
+sample-messy-folder/
