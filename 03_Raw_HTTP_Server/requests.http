@@ -1,0 +1,24 @@
+### Works with the VS Code "REST Client" extension (or copy into curl/Postman)
+
+GET http://localhost:3000/health
+
+###
+POST http://localhost:3000/api/items
+Content-Type: application/json
+
+{ "name": "First item" }
+
+###
+GET http://localhost:3000/api/items?search=first
+
+###
+GET http://localhost:3000/api/items/1
+
+###
+PUT http://localhost:3000/api/items/1
+Content-Type: application/json
+
+{ "name": "Renamed item" }
+
+###
+DELETE http://localhost:3000/api/items/1
