@@ -11,15 +11,12 @@ import { fileURLToPath } from 'node:url';
 const PORT = process.env.PORT || 3000;
 const MAX_BODY_BYTES = 1024 * 1024; // 1 MB
 
-// ---------------------------------------------------------------
 // In-memory "database"
-// ---------------------------------------------------------------
+
 let items = [];
 let nextId = 1;
 
-// ---------------------------------------------------------------
 // Tiny router: addRoute('GET', '/api/items/:id', handler)
-// ---------------------------------------------------------------
 const routes = [];
 
 function addRoute(method, pattern, handler) {
@@ -31,9 +28,7 @@ function addRoute(method, pattern, handler) {
   routes.push({ method, regex: new RegExp(`^${source}/?$`), keys, handler });
 }
 
-// ---------------------------------------------------------------
 // Helpers
-// ---------------------------------------------------------------
 function sendJson(res, status, data, headers = {}) {
   const body = JSON.stringify(data);
   res.writeHead(status, {
@@ -105,9 +100,7 @@ function findItem(id) {
   return item;
 }
 
-// ---------------------------------------------------------------
 // Routes
-// ---------------------------------------------------------------
 addRoute('GET', '/', (req, res) => {
   sendHtml(
     res,
@@ -160,9 +153,7 @@ addRoute('DELETE', '/api/items/:id', (req, res, { params }) => {
   res.end();
 });
 
-// ---------------------------------------------------------------
 // The server: match the path, then the method
-// ---------------------------------------------------------------
 const server = http.createServer(async (req, res) => {
   const started = Date.now();
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
