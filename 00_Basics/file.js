@@ -28,7 +28,7 @@ fs.readFile("./contact.txt", "utf-8", (err, result) => {
 // appending of files
 
 
-fs.appendFileSync("./test.txt", new Date().getDate().toLocaleString());
+// fs.appendFileSync("./test.txt", new Date().getDate().toLocaleString());
 
 // read and write removes the other data in the file if used plainly while append always add data to the the file in continuation to which as already already to it
 // get date is used to get the date from the local storage of the device
@@ -41,18 +41,57 @@ fs.appendFileSync("./test.txt", new Date().getDate().toLocaleString());
 // fs.mkdirSync('my-docs/a/b', {recursive: true});   //use to create directory along with subfiles as specified or required
 
 
+// Blocking and Non blocking in file handling 
+
+/*
+console.log("1");
+const result = fs.readFileSync("./test.txt", "utf-8");
+console.log(result);
+console.log("2");
+*/
+
+//this is blocking method, the result for console log 2 is not displayed till the read file command is not excuted properly
+
+// we perform the same action with non blocking method to print the normal task first
+
+/*
+console.log("1");
+fs.readFile("./test.txt", "utf-8" , (err, result) => {
+    console.log(result);
+});
+
+console.log("2");
+
+// this gives the result asynchorunously 
+*/
 
 
-// these file handling features are not possible in lain javascript but only in node js
+// architecture - 
 
+/*
+request aati hai --> that goes into event queue --> event queue mei se event loop usko uthati
+--> udhar is blocking and non blocking operations perform hote.
+--> in case of blocking operations we have thread pool which returns the result
 
+// default thread pool size = 4
 
+const fs = require("fs");
+const os = require("os");
 
+console.log(os.cpus().length);
+console.log("1");
+fs.readFile("contacts.txt", "utf-8", (err, result) => {
+    console.log(result);
+});
 
+// tells the max thread size
 
+*/
 
-
-// important points to remember for interviews
+// POINTS TO REMEMBER FOR INTERVIEW
 
 /* architecture of node js
-blocking and non blocking */
+blocking and non blocking
+
+// these file handling features are not possible in plain javascript but only in node js
+*/
