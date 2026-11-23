@@ -1,5 +1,7 @@
 // this one is made using yt video so is a practice file not main server
 
+
+
 const http = require("http");                 // create server
 const myServer = http.createServer((req, res) => {
     // console.log(req);    // this is for trial
@@ -19,3 +21,5 @@ const myServer = http.createServer((req, res) => {
 });           // if any change is made - refreshing page wont change anything, the server needs to be restarted for the change
 
 myServer.listen(8000, () => console.log("server started"));            // event listener
+
+
