@@ -1,0 +1,14 @@
+{
+  "name": "cli-todo",
+  "version": "1.0.0",
+  "description": "A command-line todo manager using fs, readline and process.argv",
+  "type": "module",
+  "main": "index.js",
+  "bin": { "todo": "./index.js" },
+  "scripts": {
+    "start": "node index.js",
+    "interactive": "node index.js interactive"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}
