@@ -1,0 +1,47 @@
+# Paste into Apollo Sandbox at http://localhost:4000
+
+# 1. The N+1 demo. Run it normally, then add the HTTP header  x-no-dataloader: 1
+#    and compare "extensions.dbQueries" in the response (3 queries vs 25).
+query BooksWithAuthors {
+  books(limit: 10) {
+    title
+    year
+    author { name }
+    reviews { rating comment }
+    averageRating
+  }
+}
+
+# 2. Ask only for what you need (no over-fetching)
+query Titles {
+  books { title }
+}
+
+# 3. Nested: authors -> books -> reviews
+query AuthorsTree {
+  authors {
+    name
+    bookCount
+    books { title reviews { rating } }
+  }
+}
+
+# 4. Variables
+query OneBook($id: ID!) {
+  book(id: $id) { title author { name } averageRating }
+}
+# Variables: { "id": "1" }
+
+# 5. Mutation
+mutation AddReview {
+  addReview(input: { bookId: "2", rating: 5, comment: "Mind-bending." }) {
+    id
+    rating
+    book { title averageRating }
+  }
+}
+
+# 6. A validation error with a machine-readable code
+mutation BadRating {
+  addReview(input: { bookId: "2", rating: 9, comment: "x" }) { id }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "graphql-api",
+  "version": "1.0.0",
+  "description": "GraphQL API with Apollo Server 4, DataLoader (solving the N+1 problem) and a query counter",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@apollo/server": "^4.11.0",
+    "dataloader": "^2.2.2",
+    "graphql": "^16.9.0"
+  },
+  "engines": { "node": ">=20.12" },
+  "license": "MIT"
+}
