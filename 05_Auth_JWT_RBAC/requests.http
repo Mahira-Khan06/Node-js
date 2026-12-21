@@ -1,0 +1,32 @@
+### VS Code "REST Client". Start with: cp .env.example .env && npm run dev
+### (the admin from .env is created on startup)
+
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{ "email": "ada@example.com", "name": "Ada", "password": "Password123" }
+
+###
+# @name login
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{ "email": "ada@example.com", "password": "Password123" }
+
+###
+@token = {{login.response.body.accessToken}}
+
+GET http://localhost:3000/users/me
+Authorization: Bearer {{token}}
+
+###
+# 403 for a normal user
+GET http://localhost:3000/users
+Authorization: Bearer {{token}}
+
+###
+# New access + refresh token (the cookie is sent automatically by REST Client)
+POST http://localhost:3000/auth/refresh
+
+###
+POST http://localhost:3000/auth/logout
