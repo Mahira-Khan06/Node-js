@@ -1,0 +1,15 @@
+{
+  "name": "microservices-mini",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Three small services (auth, product, order) behind an nginx gateway, talking over HTTP and Redis events",
+  "scripts": {
+    "up": "docker compose up --build",
+    "down": "docker compose down",
+    "test": "node --test services/auth-service/tests/auth.test.js services/product-service/tests/inventory.test.js services/order-service/tests/orders.test.js tests/flow.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

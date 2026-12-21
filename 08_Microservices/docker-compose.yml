@@ -1,0 +1,46 @@
+# docker compose up --build        then use http://localhost:8080
+#
+# Only the gateway publishes a port. The services are reachable ONLY inside the Docker network,
+# so the /internal endpoints (service-to-service) cannot be called from outside.
+x-service-env: &service-env
+  JWT_SECRET: ${JWT_SECRET:-dev-only-jwt-secret-change-me}
+  INTERNAL_KEY: ${INTERNAL_KEY:-dev-only-internal-key-change-me}
+  REDIS_URL: redis://redis:6379
+
+services:
+  gateway:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on: [auth-service, product-service, order-service]
+
+  auth-service:
+    build: ./services/auth-service
+    environment:
+      <<: *service-env
+      PORT: 3001
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin12345}
+    restart: unless-stopped
+
+  product-service:
+    build: ./services/product-service
+    environment:
+      <<: *service-env
+      PORT: 3002
+    depends_on: [redis]
+    restart: unless-stopped
+
+  order-service:
+    build: ./services/order-service
+    environment:
+      <<: *service-env
+      PORT: 3003
+      PRODUCT_SERVICE_URL: http://product-service:3002
+    depends_on: [redis, product-service]
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
