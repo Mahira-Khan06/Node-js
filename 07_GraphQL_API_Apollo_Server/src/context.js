@@ -1,10 +1,6 @@
 import DataLoader from 'dataloader';
 import { createDb } from './data.js';
 
-/**
- * A DataLoader collects every .load(key) call made during the same tick, then runs ONE batch
- * function with all the keys. It must return results in the SAME ORDER as the keys.
- */
 const byKey = (keys, rows, getKey) => {
   const map = new Map(rows.map((row) => [getKey(row), row]));
   return keys.map((key) => map.get(key) ?? null);
@@ -15,10 +11,6 @@ const groupBy = (keys, rows, getKey) => {
   return keys.map((key) => map.get(key));
 };
 
-/**
- * Called once per request. Loaders are created per request (never shared between requests),
- * otherwise their cache could leak one user's data to another.
- */
 export function createContext(store, { useLoaders = true } = {}) {
   const db = createDb(store);
 
@@ -30,7 +22,6 @@ export function createContext(store, { useLoaders = true } = {}) {
       }
     : null;
 
-  // The same API either way, so resolvers do not care whether batching is on
   return {
     db,
     useLoaders,
